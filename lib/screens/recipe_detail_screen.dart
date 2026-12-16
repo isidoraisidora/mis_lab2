@@ -79,13 +79,20 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          AspectRatio(
-                            aspectRatio: 16 / 10,
-                            child: Image.network(
-                              _recipe!.imageUrl,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, _, _) => const Center(
-                                child: Icon(Icons.restaurant, size: 64),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(18),
+                              child: SizedBox(
+                                width: double.infinity,
+                                height: 220,
+                                child: Image.network(
+                                  _recipe!.imageUrl,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, _, _) => const Center(
+                                    child: Icon(Icons.restaurant, size: 64),
+                                  ),
+                                ),
                               ),
                             ),
                           ),
